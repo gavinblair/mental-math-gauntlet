@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Gauntlet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(0, 0, 30, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 15px 0;
+            color: #ffcc00;
+        }
+        
+        p {
+            margin: 15px 0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+        }
+        
+        .info-box {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .info-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #4dccff;
+        }
+        
+        .problem-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 204, 0, 0.3);
+        }
+        
+        .word-problem {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .answer-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        input {
+            padding: 15px;
+            font-size: 1.3rem;
+            border-radius: 12px;
+            border: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #222;
+            width: 100%;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            margin-top: 10px;
+        }
+        
+        .level-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .level-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .level-dot.active {
+            background: #ffcc00;
+            box-shadow: 0 0 10px #ffcc00;
+        }
+        
+        .level-dot.completed {
+            background: #4dccff;
+        }
+        
+        .score-display {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffcc00;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+        }
+        
+        .share-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .share-text {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1rem;
+            margin: 15px 0;
+            word-break: break-all;
+            text-align: left;
+        }
+        
+        .icon-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            font-size: 2.5rem;
+        }
+        
+        .icon {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .icon:hover {
+            transform: scale(1.2);
+        }
+        
+        .fa-whatsapp { color: #25D366; }
+        .fa-facebook { color: #1877F2; }
+        .fa-twitter { color: #1DA1F2; }
+        .fa-envelope { color: #D44638; }
+        
+        .difficulty-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin: 25px 0 15px;
+            overflow: hidden;
+        }
+        
+        .difficulty-progress {
+            height: 100%;
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .timer {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffcc00;
+            margin: 15px 0;
+        }
+        
+        .accuracy-display {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .accuracy-value {
+            color: #4dccff;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .word-problem {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 12px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>MATH GAUNTLET</h1>
+            <p>Test your mental math skills against increasingly difficult challenges!</p>
+            <div style="margin: 30px 0;">
+                <i class="fas fa-calculator" style="font-size: 4rem; color: #4dccff;"></i>
+            </div>
+            <p>Each level presents harder problems. Answer correctly to advance. One wrong answer and it's game over!</p>
+            
+            <div class="game-info">
+                <div class="info-box">
+                    <div class="info-label">Levels</div>
+                    <div class="info-value">7</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Operations</div>
+                    <div class="info-value">4</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Digits</div>
+                    <div class="info-value">1-3</div>
+                </div>
+            </div>
+            
+            <div class="difficulty-bar">
+                <div class="difficulty-progress" id="difficulty-progress"></div>
+            </div>
+            
+            <button id="start-btn" class="btn">START CHALLENGE</button>
+            <p style="margin-top: 20px; opacity: 0.8;"><i class="fas fa-trophy"></i> Your score is based on level, speed, and accuracy</p>
+        </div>
+        
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <h2>LEVEL <span id="level">1</span></h2>
+            <div class="game-info">
+                <div class="info-box">
+                    <div class="info-label">Time</div>
+                    <div class="info-value" id="timer">0s</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Score</div>
+                    <div class="info-value" id="current-score">0</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Accuracy</div>
+                    <div class="info-value" id="accuracy">100%</div>
+                </div>
+            </div>
+            
+            <div class="problem-container">
+                <div class="word-problem" id="word-problem">
+                    Loading your math challenge...
+                </div>
+            </div>
+            
+            <div class="answer-container">
+                <input type="number" id="answer-input" placeholder="Enter your answer">
+                <button id="submit-btn" class="btn">SUBMIT ANSWER</button>
+            </div>
+            
+            <div class="level-indicator" id="level-indicator">
+                <!-- Level dots will be generated here -->
+            </div>
+            
+            <div class="difficulty-bar">
+                <div class="difficulty-progress" id="game-progress"></div>
+            </div>
+            
+            <div class="timer" id="problem-timer">0s</div>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <h1>GAME OVER</h1>
+            <div style="font-size: 5rem; margin: 20px 0;">
+                <i class="fas fa-fire" style="color: #ff9900;"></i>
+            </div>
+            
+            <p>You were defeated by math!</p>
+            
+            <div class="score-display">
+                FINAL SCORE: <span id="final-score">0</span>
+            </div>
+            
+            <div class="accuracy-display">
+                Accuracy: <span class="accuracy-value" id="final-accuracy">100%</span>
+            </div>
+            
+            <div class="game-info">
+                <div class="info-box">
+                    <div class="info-label">Level Reached</div>
+                    <div class="info-value" id="final-level">1</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Time</div>
+                    <div class="info-value" id="final-time">0s</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-label">Problems</div>
+                    <div class="info-value" id="problems-solved">0</div>
+                </div>
+            </div>
+            
+            <div class="share-container">
+                <h3>Share Your Score</h3>
+                <div class="share-text" id="share-text">
+                    I scored 0 points on Math Gauntlet! Can you beat me?
+                </div>
+                <button id="copy-btn" class="btn">COPY SCORE</button>
+                
+                <div class="icon-row">
+                    <i class="fab fa-whatsapp icon"></i>
+                    <i class="fab fa-facebook icon"></i>
+                    <i class="fab fa-twitter icon"></i>
+                    <i class="fas fa-envelope icon"></i>
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="btn btn-secondary">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        const gameState = {
+            currentLevel: 1,
+            score: 0,
+            startTime: 0,
+            currentProblemStart: 0,
+            problemsSolved: 0,
+            totalTime: 0,
+            correctAnswers: 0,
+            timerInterval: null,
+            problemTimerInterval: null,
+            gameActive: false
+        };
+        
+        // Word problem templates
+        const templates = {
+            add: [
+                "If you have {a} apples and {b} oranges, how many fruits do you have?",
+                "A train has {a} passengers. At the next station, {b} more board. How many passengers are there now?",
+                "Sarah saved ${a} in January and ${b} in February. How much did she save in total?",
+                "There are {a} red marbles and {b} blue marbles. How many marbles are there altogether?"
+            ],
+            subtract: [
+                "You had {a} cookies and ate {b}. How many cookies do you have left?",
+                "A library had {a} books. They loaned out {b}. How many books remain?",
+                "Mike had ${a}. He spent ${b} on lunch. How much money does he have left?",
+                "A football field is {a} yards long. If you've run {b} yards, how much farther do you have to go?"
+            ],
+            multiply: [
+                "If each box contains {a} books, how many books are in {b} boxes?",
+                "A baker makes {a} cupcakes each hour. How many will she make in {b} hours?",
+                "There are {a} seats in each row. How many seats are there in {b} rows?",
+                "A car travels {a} miles per hour. How far will it travel in {b} hours?"
+            ],
+            divide: [
+                "You have {a} candies to share equally among {b} friends. How many does each get?",
+                "{a} students need to be divided into {b} equal teams. How many on each team?",
+                "If you have {a} hours to complete {b} projects, how much time per project?",
+                "A {a}-inch rope is cut into {b} equal pieces. How long is each piece?"
+            ]
+        };
+        
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const gameoverScreen = document.getElementById('gameover-screen');
+        const startBtn = document.getElementById('start-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const answerInput = document.getElementById('answer-input');
+        const wordProblemEl = document.getElementById('word-problem');
+        const levelEl = document.getElementById('level');
+        const timerEl = document.getElementById('timer');
+        const problemTimerEl = document.getElementById('problem-timer');
+        const currentScoreEl = document.getElementById('current-score');
+        const accuracyEl = document.getElementById('accuracy');
+        const finalScoreEl = document.getElementById('final-score');
+        const finalLevelEl = document.getElementById('final-level');
+        const finalTimeEl = document.getElementById('final-time');
+        const finalAccuracyEl = document.getElementById('final-accuracy');
+        const problemsSolvedEl = document.getElementById('problems-solved');
+        const shareTextEl = document.getElementById('share-text');
+        const levelIndicator = document.getElementById('level-indicator');
+        const gameProgress = document.getElementById('game-progress');
+        const difficultyProgress = document.getElementById('difficulty-progress');
+        
+        // Initialize level indicators
+        for (let i = 1; i <= 7; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'level-dot';
+            dot.id = `level-${i}`;
+            levelIndicator.appendChild(dot);
+        }
+        
+        // Event Listeners
+        startBtn.addEventListener('click', startGame);
+        submitBtn.addEventListener('click', checkAnswer);
+        restartBtn.addEventListener('click', startGame);
+        copyBtn.addEventListener('click', copyScore);
+        
+        answerInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+        
+        // Initialize the start screen animation
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+            progress += 2;
+            difficultyProgress.style.width = `${progress}%`;
+            if (progress >= 100) {
+                clearInterval(progressInterval);
+                setTimeout(() => {
+                    difficultyProgress.style.width = '0%';
+                }, 1000);
+            }
+        }, 50);
+        
+        // Game functions
+        function startGame() {
+            // Reset game state
+            gameState.currentLevel = 1;
+            gameState.score = 0;
+            gameState.problemsSolved = 0;
+            gameState.totalTime = 0;
+            gameState.correctAnswers = 0;
+            gameState.gameActive = true;
+            
+            // Update UI
+            startScreen.classList.remove('active');
+            gameoverScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            
+            // Reset level indicators
+            document.querySelectorAll('.level-dot').forEach(dot => {
+                dot.classList.remove('active', 'completed');
+            });
+            document.getElementById('level-1').classList.add('active');
+            
+            // Start timers
+            gameState.startTime = Date.now();
+            startTimers();
+            
+            // Generate first problem
+            generateProblem();
+            
+            // Focus answer input
+            setTimeout(() => answerInput.focus(), 100);
+        }
+        
+        function startTimers() {
+            // Clear any existing timers
+            if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+            if (gameState.problemTimerInterval) clearInterval(gameState.problemTimerInterval);
+            
+            // Start game timer
+            gameState.timerInterval = setInterval(() => {
+                const seconds = Math.floor((Date.now() - gameState.startTime) / 1000);
+                timerEl.textContent = `${seconds}s`;
+            }, 1000);
+            
+            // Start problem timer
+            gameState.currentProblemStart = Date.now();
+            gameState.problemTimerInterval = setInterval(() => {
+                const seconds = Math.floor((Date.now() - gameState.currentProblemStart) / 1000);
+                problemTimerEl.textContent = `${seconds}s`;
+            }, 1000);
+        }
+        
+        function generateProblem() {
+            // Update level display
+            levelEl.textContent = gameState.currentLevel;
+            
+            // Update level indicators
+            document.querySelectorAll('.level-dot').forEach((dot, i) => {
+                const levelNum = i + 1;
+                dot.classList.remove('active');
+                if (levelNum === gameState.currentLevel) {
+                    dot.classList.add('active');
+                } else if (levelNum < gameState.currentLevel) {
+                    dot.classList.add('completed');
+                }
+            });
+            
+            // Update progress bar
+            gameProgress.style.width = `${(gameState.currentLevel - 1) * 14.28}%`;
+            
+            // Generate numbers based on level
+            let a, b;
+            switch(gameState.currentLevel) {
+                case 1: // Two 1-digit numbers
+                    a = Math.floor(Math.random() * 9) + 1;
+                    b = Math.floor(Math.random() * 9) + 1;
+                    break;
+                case 2: // One 1-digit, one 2-digit
+                    a = Math.floor(Math.random() * 9) + 1;
+                    b = Math.floor(Math.random() * 90) + 10;
+                    break;
+                case 3: // Two 2-digit numbers
+                    a = Math.floor(Math.random() * 90) + 10;
+                    b = Math.floor(Math.random() * 90) + 10;
+                    break;
+                case 4: // One 1-digit, one 3-digit
+                    a = Math.floor(Math.random() * 9) + 1;
+                    b = Math.floor(Math.random() * 900) + 100;
+                    break;
+                case 5: // One 2-digit, one 3-digit
+                    a = Math.floor(Math.random() * 90) + 10;
+                    b = Math.floor(Math.random() * 900) + 100;
+                    break;
+                case 6: // Two 3-digit numbers
+                    a = Math.floor(Math.random() * 900) + 100;
+                    b = Math.floor(Math.random() * 900) + 100;
+                    break;
+                case 7: // Three numbers
+                    a = Math.floor(Math.random() * 900) + 100;
+                    b = Math.floor(Math.random() * 900) + 100;
+                    // Third number will be handled below
+                    break;
+            }
+            
+            // Choose operation
+            const operations = ['add', 'subtract', 'multiply', 'divide'];
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            
+            // Calculate correct answer
+            let correctAnswer;
+            switch(operation) {
+                case 'add':
+                    correctAnswer = a + b;
+                    break;
+                case 'subtract':
+                    // Ensure positive result
+                    if (a < b) [a, b] = [b, a];
+                    correctAnswer = a - b;
+                    break;
+                case 'multiply':
+                    // For higher levels, use smaller numbers to keep it manageable
+                    if (gameState.currentLevel > 3) {
+                        a = Math.floor(Math.random() * 30) + 1;
+                        b = Math.floor(Math.random() * 30) + 1;
+                    }
+                    correctAnswer = a * b;
+                    break;
+                case 'divide':
+                    // Ensure whole number result
+                    if (gameState.currentLevel < 4) {
+                        b = Math.floor(Math.random() * 8) + 2;
+                        a = b * (Math.floor(Math.random() * 12) + 1);
+                    } else {
+                        // For higher levels, allow decimal results
+                        b = Math.floor(Math.random() * 20) + 1;
+                        a = Math.floor(Math.random() * 100) * b;
+                    }
+                    correctAnswer = a / b;
+                    // Round to 2 decimals if needed
+                    if (!Number.isInteger(correctAnswer)) {
+                        correctAnswer = Math.round(correctAnswer * 100) / 100;
+                    }
+                    break;
+            }
+            
+            // For level 7, add a third number
+            if (gameState.currentLevel === 7) {
+                const c = Math.floor(Math.random() * 9) + 1;
+                const secondOp = operations[Math.floor(Math.random() * operations.length)];
+                
+                // Update templates for three numbers
+                templates.add.push("You have {a} apples, {b} oranges, and {c} bananas. How many fruits total?");
+                templates.subtract.push("You had {a} marbles. You lost {b} and then {c}. How many remain?");
+                templates.multiply.push("There are {a} boxes, each with {b} items. You add {c} more items. How many total?");
+                templates.divide.push("You have {a} candies to divide among {b} people, but {c} people leave. How many per person?");
+                
+                // Calculate new correct answer
+                let firstResult;
+                switch(operation) {
+                    case 'add': firstResult = a + b; break;
+                    case 'subtract': 
+                        if (a < b) [a, b] = [b, a];
+                        firstResult = a - b; 
+                        break;
+                    case 'multiply': firstResult = a * b; break;
+                    case 'divide': 
+                        if (a < b) [a, b] = [b, a];
+                        firstResult = a / b;
+                        if (!Number.isInteger(firstResult)) {
+                            firstResult = Math.round(firstResult * 100) / 100;
+                        }
+                        break;
+                }
+                
+                switch(secondOp) {
+                    case 'add': correctAnswer = firstResult + c; break;
+                    case 'subtract': correctAnswer = firstResult - c; break;
+                    case 'multiply': correctAnswer = firstResult * c; break;
+                    case 'divide': 
+                        correctAnswer = firstResult / c;
+                        if (!Number.isInteger(correctAnswer)) {
+                            correctAnswer = Math.round(correctAnswer * 100) / 100;
+                        }
+                        break;
+                }
+                
+                // Store problem data
+                gameState.currentProblem = {
+                    a, b, c,
+                    operation1: operation,
+                    operation2: secondOp,
+                    correctAnswer
+                };
+                
+                // Generate word problem
+                const opTemplates = templates[operation];
+                const template = opTemplates[Math.floor(Math.random() * opTemplates.length)];
+                wordProblemEl.textContent = template
+                    .replace('{a}', a)
+                    .replace('{b}', b)
+                    .replace('{c}', c);
+            } else {
+                // Store problem data
+                gameState.currentProblem = {
+                    a, b,
+                    operation,
+                    correctAnswer
+                };
+                
+                // Generate word problem
+                const opTemplates = templates[operation];
+                const template = opTemplates[Math.floor(Math.random() * opTemplates.length)];
+                wordProblemEl.textContent = template
+                    .replace('{a}', a)
+                    .replace('{b}', b);
+            }
+            
+            // Reset problem timer
+            gameState.currentProblemStart = Date.now();
+            problemTimerEl.textContent = '0s';
+            
+            // Clear input and focus
+            answerInput.value = '';
+            answerInput.focus();
+        }
+        
+        function checkAnswer() {
+            if (!gameState.gameActive) return;
+            
+            const userAnswer = parseFloat(answerInput.value);
+            if (isNaN(userAnswer)) {
+                alert('Please enter a valid number');
+                return;
+            }
+            
+            // Calculate time taken for this problem
+            const problemTime = (Date.now() - gameState.currentProblemStart) / 1000; // in seconds
+            
+            // Calculate accuracy
+            const correctAnswer = gameState.currentProblem.correctAnswer;
+            const error = Math.abs(userAnswer - correctAnswer) / Math.abs(correctAnswer);
+            const accuracy = Math.max(0, 100 - error * 100);
+            
+            // Check if answer is acceptable
+            const tolerance = gameState.currentLevel > 3 ? 0.05 : 0.01; // 5% tolerance for higher levels
+            if (error > tolerance) {
+                endGame();
+                return;
+            }
+            
+            // Update game state
+            gameState.problemsSolved++;
+            gameState.correctAnswers++;
+            gameState.totalTime += problemTime;
+            
+            // Calculate points for this problem
+            const basePoints = gameState.currentLevel * 10;
+            const speedBonus = Math.max(0, 30 - problemTime) * 2; // up to 60 points
+            const accuracyBonus = accuracy; // up to 100 points
+            const problemScore = basePoints + speedBonus + accuracyBonus;
+            
+            gameState.score += Math.round(problemScore);
+            
+            // Update score display
+            currentScoreEl.textContent = Math.round(gameState.score);
+            
+            // Update accuracy
+            const overallAccuracy = (gameState.correctAnswers / gameState.problemsSolved) * 100;
+            accuracyEl.textContent = `${overallAccuracy.toFixed(1)}%`;
+            
+            // Move to next level or end game
+            if (gameState.currentLevel < 7) {
+                gameState.currentLevel++;
+                generateProblem();
+            } else {
+                // Player completed all levels!
+                gameState.score += 500; // Bonus for completing all levels
+                endGame(true);
+            }
+        }
+        
+        function endGame(victory = false) {
+            gameState.gameActive = false;
+            
+            // Stop timers
+            clearInterval(gameState.timerInterval);
+            clearInterval(gameState.problemTimerInterval);
+            
+            // Calculate final time
+            const totalTime = (Date.now() - gameState.startTime) / 1000;
+            
+            // Calculate final accuracy
+            const accuracy = gameState.problemsSolved > 0 ? 
+                (gameState.correctAnswers / gameState.problemsSolved) * 100 : 0;
+            
+            // Update final score display
+            finalScoreEl.textContent = Math.round(gameState.score);
+            finalLevelEl.textContent = victory ? '7 (COMPLETE!)' : gameState.currentLevel;
+            finalTimeEl.textContent = `${totalTime.toFixed(1)}s`;
+            finalAccuracyEl.textContent = `${accuracy.toFixed(1)}%`;
+            problemsSolvedEl.textContent = gameState.problemsSolved;
+            
+            // Generate share text
+            let shareText;
+            if (victory) {
+                shareText = `🏆 I conquered the Math Gauntlet with a score of ${Math.round(gameState.score)}! Can you beat my mental math skills?`;
+            } else {
+                shareText = `🔥 I scored ${Math.round(gameState.score)} points on Math Gauntlet reaching level ${gameState.currentLevel}! Challenge yourself: `;
+            }
+            shareTextEl.textContent = shareText;
+            
+            // Show game over screen
+            gameScreen.classList.remove('active');
+            gameoverScreen.classList.add('active');
+        }
+        
+        function copyScore() {
+            const text = shareTextEl.textContent;
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    // Show confirmation
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'COPIED!';
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+        }
+        
+        // Initialize start screen
+        document.getElementById('level-1').classList.add('active');
+    </script>
+</body>
+</html>
